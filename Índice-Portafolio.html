@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice-Portafolio · Evaluación Final - CNO IV Seguridad Informática</title>
+    
+    <!-- Fuentes tipográficas del Portafolio -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cinzel:wght@600;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #030308;
+            --panel-bg: rgba(10, 8, 20, 0.93);
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff0055;
+            --goth-purple: #8a2be2;
+            --neon-green: #00ff88;
+            --neon-orange: #ff9900;
+            --text-main: #e0e0e0;
+            --font-cyber: 'Orbitron', sans-serif;
+            --font-goth: 'Cinzel', serif;
+            --font-mono: 'Share Tech Mono', monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(138, 43, 226, 0.14), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(0, 243, 255, 0.10), transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(255, 0, 85, 0.08), transparent 45%);
+            color: var(--text-main);
+            font-family: var(--font-cyber);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 10px;
+        }
+
+        /* Scanlines CRT */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+            background-size: 100% 4px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1220px;
+            width: 100%;
+            margin: 0 auto;
+            background: var(--panel-bg);
+            border: 1px solid var(--goth-purple);
+            clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.25);
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        /* HEADER */
+        header {
+            padding: 2.5rem 2rem 1.8rem;
+            border-bottom: 2px solid var(--neon-magenta);
+            box-shadow: 0 0 22px rgba(255, 0, 85, 0.3);
+            background: rgba(5, 5, 12, 0.96);
+            text-align: center;
+        }
+
+        .kicker {
+            font-family: var(--font-mono);
+            color: var(--neon-cyan);
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-family: var(--font-goth);
+            font-size: clamp(1.5rem, 4vw, 2.4rem);
+            color: #fff;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px var(--neon-magenta);
+            margin-bottom: 0.8rem;
+        }
+
+        header p {
+            font-family: var(--font-mono);
+            color: #ccc;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            max-width: 880px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.5;
+        }
+
+        nav.top-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav.top-nav a {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-family: var(--font-cyber);
+            font-size: 0.85rem;
+            padding: 0.55rem 1.25rem;
+            border: 1px solid var(--neon-cyan);
+            background: rgba(0, 243, 255, 0.08);
+            transition: all 0.3s ease;
+            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav.top-nav a:hover, nav.top-nav a.active {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .content {
+            padding: clamp(1.5rem, 4vw, 3rem);
+        }
+
+        /* METODOLOGÍA DE EVALUACIÓN */
+        .eval-box {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.14), rgba(0, 243, 255, 0.05));
+            border: 1px solid var(--neon-cyan);
+            border-left: 4px solid var(--neon-magenta);
+            padding: 1.4rem;
+            margin-bottom: 1.8rem;
+            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+        }
+
+        .eval-box h3 {
+            font-family: var(--font-cyber);
+            color: var(--neon-magenta);
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .eval-box p {
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            color: #e5e5e5;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .eval-box span {
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+
+        /* PANEL DE ESTADÍSTICAS HUD */
+        .hud-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .hud-card {
+            background: rgba(15, 12, 30, 0.9);
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            padding: 1rem 1.2rem;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+        }
+
+        .hud-card .label {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: #aaa;
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+
+        .hud-card .value {
+            font-family: var(--font-cyber);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+        }
+
+        .hud-card .value.green { color: var(--neon-green); }
+        .hud-card .value.magenta { color: var(--neon-magenta); }
+
+        /* CONTROLES INTERACTIVOS (BUSCADOR + FILTROS) */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(12, 10, 24, 0.9);
+            border: 1px solid rgba(0, 243, 255, 0.25);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 260px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.65rem 0.9rem 0.65rem 2.3rem;
+            background: #05050d;
+            border: 1px solid var(--goth-purple);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.25);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background: rgba(138, 43, 226, 0.12);
+            border: 1px solid var(--goth-purple);
+            color: #ddd;
+            font-family: var(--font-cyber);
+            font-size: 0.72rem;
+            padding: 0.5rem 0.85rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+            clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .filter-btn.active {
+            background: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            color: #000;
+            font-weight: 700;
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.45);
+        }
+
+        h2 {
+            font-family: var(--font-goth);
+            color: var(--neon-cyan);
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed var(--goth-purple);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* TABLA ÍNDICE */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 0.8rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+            background: rgba(5, 5, 12, 0.92);
+            border: 1px solid var(--goth-purple);
+        }
+
+        th, td {
+            padding: 0.9rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.35);
+            vertical-align: middle;
+        }
+
+        th {
+            background: rgba(138, 43, 226, 0.25);
+            color: var(--neon-cyan);
+            font-family: var(--font-cyber);
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        tbody tr {
+            transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(0, 243, 255, 0.06);
+            box-shadow: inset 3px 0 0 var(--neon-cyan);
+        }
+
+        .badge-id {
+            display: inline-block;
+            padding: 0.28rem 0.65rem;
+            background: rgba(0, 243, 255, 0.12);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: var(--font-cyber);
+            font-size: 0.75rem;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .badge-pr {
+            background: rgba(255, 0, 85, 0.15);
+            border-color: var(--neon-magenta);
+            color: var(--neon-magenta);
+        }
+
+        .topic-tag {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 0.15rem 0.5rem;
+            font-size: 0.7rem;
+            font-family: var(--font-cyber);
+            color: var(--neon-green);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            background: rgba(0, 255, 136, 0.07);
+            vertical-align: middle;
+        }
+
+        .act-title {
+            color: #fff;
+            line-height: 1.45;
+        }
+
+        /* BOTONES DE ACCIÓN */
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0.45rem 0.85rem;
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            font-family: var(--font-cyber);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: 0.25s ease;
+            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 12px var(--neon-cyan);
+        }
+
+        .btn-pdf {
+            color: var(--neon-magenta);
+            border-color: var(--neon-magenta);
+        }
+
+        .btn-pdf:hover {
+            background: var(--neon-magenta);
+            color: #fff;
+            box-shadow: 0 0 12px var(--neon-magenta);
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 2.2rem 1rem;
+            font-family: var(--font-mono);
+            color: #bbb;
+            border: 1px dashed rgba(255, 0, 85, 0.5);
+            background: rgba(255, 0, 85, 0.05);
+            margin-top: 1rem;
+        }
+
+        /* TARJETA DE CIERRE */
+        .cierre-card {
+            background: linear-gradient(90deg, rgba(0, 255, 136, 0.08) 0%, rgba(13, 25, 38, 0.88) 100%);
+            border: 1px solid rgba(0, 255, 136, 0.28);
+            border-left: 4px solid var(--neon-green);
+            border-radius: 6px;
+            padding: 20px 24px;
+            margin: 24px 0 10px;
+            font-family: var(--font-mono);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .cierre-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .cierre-icon {
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+
+        .cierre-header h3 {
+            color: var(--neon-green);
+            font-family: var(--font-cyber);
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .cierre-card p {
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* METADATOS Y FOOTER */
+        .meta-info {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--goth-purple);
+            padding: 1rem;
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .meta-info span { color: var(--neon-cyan); }
+
+        footer {
+            background: rgba(5, 5, 12, 0.95);
+            border-top: 1px solid var(--goth-purple);
+            padding: 1.5rem;
+            text-align: center;
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            color: #888;
+            font-family: var(--font-mono);
+        }
+
+        footer span { color: var(--neon-cyan); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="kicker">// CNO IV · Seguridad Informática · UPSLP</div>
+        <h1>Índice-Portafolio de Evidencias</h1>
+        <p>Este apartado reúne las 18 actividades y proyectos integradores que realizaron a lo largo del curso. Con esta sección cierro el proceso de trabajo y dejo listas todas las evidencias para su revisión y evaluación final.</p>
+
+        <nav class="top-nav">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="indice-portafolio.html" class="active"><i class="fa-solid fa-list-check"></i> Índice-Portafolio</a>
+        </nav>
+    </header>
+
+    <div class="content">
+
+        <!-- PANEL HUD -->
+        <div class="hud-stats">
+            <div class="hud-card">
+                <div class="label">Total de Entregables</div>
+                <div class="value">18</div>
+            </div>
+            <div class="hud-card">
+                <div class="label">Mostrando Actualmente</div>
+                <div class="value green" id="visibleCount">18 / 18</div>
+            </div>
+            <div class="hud-card">
+                <div class="label">Actividades / Proyectos</div>
+                <div class="value magenta">15 ACT · 3 PR</div>
+            </div>
+        </div>
+
+        <h2><i class="fa-solid fa-folder-tree"></i> Listado Oficial de Actividades y Proyectos</h2>
+
+        <!-- BUSCADOR Y FILTROS -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Buscar por clave, título o tema (ej. traversal, RAM, FTK, PR03)..." aria-label="Buscar actividad">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todos (18)</button>
+                <button class="filter-btn" data-filter="act">Actividades (15)</button>
+                <button class="filter-btn" data-filter="pr">Proyectos (3)</button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 115px;">Clave</th>
+                        <th>Actividad / Proyecto</th>
+                        <th style="width: 245px;">Evidencias Activas</th>
+                    </tr>
+                </thead>
+                <tbody id="portfolioTableBody">
+                    <!-- 1 -->
+                    <tr data-type="act" data-area="general">
+                        <td><span class="badge-id">Act.01</span></td>
+                        <td class="act-title">Análisis en grupo de un ciberataque real y su impacto empresarial. <span class="topic-tag">Análisis</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad01.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad01.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 2 -->
+                    <tr data-type="act" data-area="general">
+                        <td><span class="badge-id">Act.03</span></td>
+                        <td class="act-title">No presiones Esc... todavía. <span class="topic-tag">Seguridad</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad03.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad03.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 3 -->
+                    <tr data-type="act" data-area="web">
+                        <td><span class="badge-id">Act.04</span></td>
+                        <td class="act-title">Una página demasiado convincente. <span class="topic-tag">Web</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad04.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad04.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 4 -->
+                    <tr data-type="act" data-area="web">
+                        <td><span class="badge-id">Act.07</span></td>
+                        <td class="act-title">Road to hall of fame (Lab File Path traversal - simple case). <span class="topic-tag">Path Traversal</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad07.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad07.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 5 -->
+                    <tr data-type="act" data-area="web">
+                        <td><span class="badge-id">Act.08</span></td>
+                        <td class="act-title">Road to hall of fame (Lab File Path traversal - traversal sequences blocked with absolute path bypass). <span class="topic-tag">Path Traversal</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad08.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad08.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 6 -->
+                    <tr data-type="act" data-area="web">
+                        <td><span class="badge-id">Act.09</span></td>
+                        <td class="act-title">Road to hall of fame (Lab File Path traversal - traversal sequences stripped non-recursively). <span class="topic-tag">Path Traversal</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad09.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad09.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 7 -->
+                    <tr data-type="act" data-area="web">
+                        <td><span class="badge-id">Act.10</span></td>
+                        <td class="act-title">Road to hall of fame (Lab File Path traversal - traversal sequences stripped with superfluous url-decode). <span class="topic-tag">Path Traversal</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad10.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad10.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 8 -->
+                    <tr data-type="act" data-area="web">
+                        <td><span class="badge-id">Act.11</span></td>
+                        <td class="act-title">Road to hall of fame (Lab File Path traversal - validation of start of path). <span class="topic-tag">Path Traversal</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad11.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad11.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 9 -->
+                    <tr data-type="act" data-area="web">
+                        <td><span class="badge-id">Act.12</span></td>
+                        <td class="act-title">Road to hall of fame (Lab File Path traversal - validation of file extensión with null byte bypass). <span class="topic-tag">Path Traversal</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad12.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad12.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 10 -->
+                    <tr data-type="act" data-area="web">
+                        <td><span class="badge-id">Act.13</span></td>
+                        <td class="act-title">Red team report: pentesting My File Server 1. <span class="topic-tag">Pentesting</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad13.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad13.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 11 -->
+                    <tr data-type="act" data-area="forense">
+                        <td><span class="badge-id">Act.15</span></td>
+                        <td class="act-title">La fotografía como testigo: extracción de metadatos GPS para geolocalización. <span class="topic-tag">Forense</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad15.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad15.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 12 -->
+                    <tr data-type="act" data-area="forense">
+                        <td><span class="badge-id">Act.16</span></td>
+                        <td class="act-title">La verdad en los bits: adquisición forense con FTK Imager. <span class="topic-tag">Forense</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad16.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad16.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 13 -->
+                    <tr data-type="act" data-area="forense">
+                        <td><span class="badge-id">Act.17</span></td>
+                        <td class="act-title">La memoria del crimen: extracción de evidencia de un volcado RAM. <span class="topic-tag">Forense RAM</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad17.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad17.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 14 -->
+                    <tr data-type="act" data-area="forense">
+                        <td><span class="badge-id">Act.18</span></td>
+                        <td class="act-title">La investigación forense: la huella digital de un cibercriminal. <span class="topic-tag">Forense</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad18.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad18.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 15 -->
+                    <tr data-type="act" data-area="forense">
+                        <td><span class="badge-id">Act.19</span></td>
+                        <td class="act-title">Los primeros minutos cuentan: adquisición forense en escenas del crimen digital. <span class="topic-tag">Forense</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="actividad19.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Actividad19.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 16 -->
+                    <tr data-type="pr" data-area="general">
+                        <td><span class="badge-id badge-pr">PR01</span></td>
+                        <td class="act-title">De la teoría a la práctica: walkthrough en acción (guía y video). <span class="topic-tag">Proyecto</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="proyecto_parcial1.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="PR01.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 17 -->
+                    <tr data-type="pr" data-area="general">
+                        <td><span class="badge-id badge-pr">PR02</span></td>
+                        <td class="act-title">Blindando la información: gobernanza y cumplimiento. <span class="topic-tag">Gobernanza</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="proyecto_parcial2.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="PR02.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 18 -->
+                    <tr data-type="pr" data-area="forense">
+                        <td><span class="badge-id badge-pr">PR03</span></td>
+                        <td class="act-title">Operación narcos. <span class="topic-tag">Forense</span></td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="proyecto_parcial3.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="GuerreroHurtadoLizbeth-PR3.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <i class="fa-solid fa-circle-exclamation" style="color: var(--neon-magenta); font-size: 1.4rem; margin-bottom: 0.5rem;"></i>
+            <p>No se encontraron actividades o proyectos que coincidan con tu búsqueda o filtro.</p>
+        </div>
+
+        <!-- TARJETA DE CIERRE -->
+        <div class="cierre-card" id="cierreCard">
+            <div class="cierre-header">
+                <span class="cierre-icon">🛡️</span>
+                <h3>STATUS: CURSO COMPLETADO // 18 DE 18</h3>
+            </div>
+            <p>
+                Con este compendio doy por concluido el curso de Seguridad Informática.
+                Gracias por los aprendizajes y el acompañamiento a lo largo de cada etapa;
+                aquí queda reunido todo el trabajo listo para su evaluación final.
+            </p>
+        </div>
+
+        <!-- METADATOS DEL PORTAFOLIO -->
+        <div class="meta-info">
+            <div><strong>Estudiante:</strong> <span>Guerrero Hurtado Lizbeth</span></div>
+            <div><strong>Matrícula:</strong> <span>172068</span></div>
+            <div><strong>Asignatura:</strong> <span>CNO IV - Seguridad Informática</span></div>
+            <div><strong>Docente:</strong> <span>Mtro. Servando López Contreras</span></div>
+        </div>
+
+    </div><!-- Cierre de .content -->
+
+    <footer>
+        <p>· CNO IV — Seguridad Informática · Universidad Politécnica de San Luis Potosí</p>
+        <p style="margin-top: 5px; color: var(--neon-cyan);">&copy; 2026 Lizbeth Guerrero Hurtado</p>
+    </footer>
+</div><!-- Cierre de .container -->
+
+<script>
+    (function () {
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const rows = document.querySelectorAll('#portfolioTableBody tr');
+        const visibleCount = document.getElementById('visibleCount');
+        const emptyState = document.getElementById('emptyState');
+        const cierreCard = document.getElementById('cierreCard');
+
+        let activeFilter = 'all';
+
+        function applyFilters() {
+            const query = searchInput.value.trim().toLowerCase();
+            let shown = 0;
+
+            rows.forEach((row) => {
+                const type = row.getAttribute('data-type');
+                const area = row.getAttribute('data-area');
+                const text = row.textContent.toLowerCase();
+
+                const matchesFilter =
+                    activeFilter === 'all' ||
+                    type === activeFilter ||
+                    area === activeFilter;
+
+                const matchesSearch = !query || text.includes(query);
+
+                if (matchesFilter && matchesSearch) {
+                    row.style.display = '';
+                    shown++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            visibleCount.textContent = `${shown} / ${rows.length}`;
+            emptyState.style.display = shown === 0 ? 'block' : 'none';
+            cierreCard.style.display = shown === 0 ? 'none' : 'block';
+        }
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.getAttribute('data-filter');
+                applyFilters();
+            });
+        });
+
+        searchInput.addEventListener('input', applyFilters);
+    })();
+</script>
+
+</body>
+</html>
