@@ -135,40 +135,6 @@
             padding: clamp(1.5rem, 4vw, 3rem);
         }
 
-        /* METODOLOGÍA DE EVALUACIÓN */
-        .eval-box {
-            background: linear-gradient(135deg, rgba(138, 43, 226, 0.14), rgba(0, 243, 255, 0.05));
-            border: 1px solid var(--neon-cyan);
-            border-left: 4px solid var(--neon-magenta);
-            padding: 1.4rem;
-            margin-bottom: 1.8rem;
-            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
-        }
-
-        .eval-box h3 {
-            font-family: var(--font-cyber);
-            color: var(--neon-magenta);
-            font-size: 0.95rem;
-            margin-bottom: 0.6rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-transform: uppercase;
-        }
-
-        .eval-box p {
-            font-family: var(--font-mono);
-            font-size: 0.92rem;
-            color: #e5e5e5;
-            line-height: 1.55;
-            margin: 0;
-        }
-
-        .eval-box span {
-            color: var(--neon-green);
-            font-weight: bold;
-        }
-
         /* PANEL DE ESTADÍSTICAS HUD */
         .hud-stats {
             display: grid;
@@ -495,7 +461,7 @@
     <header>
         <div class="kicker">// CNO IV · Seguridad Informática · UPSLP</div>
         <h1>Índice-Portafolio de Evidencias</h1>
-        <p>Este apartado reúne las 18 actividades y proyectos integradores que realizaron a lo largo del curso. Con esta sección cierro el proceso de trabajo y dejo listas todas las evidencias para su revisión y evaluación final.</p>
+        <p>Este apartado reúne las 18 actividades y proyectos integradores que realicé a lo largo del curso. Con esta sección cierro el proceso de trabajo y dejo listas todas las evidencias para su revisión y evaluación final.</p>
 
         <nav class="top-nav">
             <a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
@@ -533,6 +499,8 @@
                 <button class="filter-btn active" data-filter="all">Todos (18)</button>
                 <button class="filter-btn" data-filter="act">Actividades (15)</button>
                 <button class="filter-btn" data-filter="pr">Proyectos (3)</button>
+                <button class="filter-btn" data-filter="web">Web &amp; Pentesting</button>
+                <button class="filter-btn" data-filter="forense">Forense</button>
             </div>
         </div>
 
@@ -553,7 +521,7 @@
                         <td>
                             <div class="btn-group">
                                 <a href="actividad01.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="Actividad01.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="Equipo2-act01.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
                     </tr>
@@ -564,7 +532,7 @@
                         <td>
                             <div class="btn-group">
                                 <a href="actividad03.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="Actividad03.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="https://drive.google.com/file/d/1q0kdlZ0arfCHNoCPqSPCPQQESciH9smj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
                     </tr>
@@ -575,7 +543,7 @@
                         <td>
                             <div class="btn-group">
                                 <a href="actividad04.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="Actividad04.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="reporte_actividad04.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
                     </tr>
@@ -586,7 +554,7 @@
                         <td>
                             <div class="btn-group">
                                 <a href="actividad07.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="Actividad07.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="laboratorio01.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
                     </tr>
@@ -597,7 +565,7 @@
                         <td>
                             <div class="btn-group">
                                 <a href="actividad08.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="Actividad08.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="laboratorio02.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
                     </tr>
@@ -608,7 +576,7 @@
                         <td>
                             <div class="btn-group">
                                 <a href="actividad09.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="Actividad09.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="laboratorio03.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
                     </tr>
@@ -619,7 +587,7 @@
                         <td>
                             <div class="btn-group">
                                 <a href="actividad10.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="Actividad10.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="laboratorio04.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
                     </tr>
@@ -630,7 +598,7 @@
                         <td>
                             <div class="btn-group">
                                 <a href="actividad11.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="Actividad11.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="laboratorio05.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
                     </tr>
@@ -641,7 +609,7 @@
                         <td>
                             <div class="btn-group">
                                 <a href="actividad12.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="Actividad12.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="laboratorio06.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
                     </tr>
@@ -652,7 +620,7 @@
                         <td>
                             <div class="btn-group">
                                 <a href="actividad13.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="Actividad13.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="https://drive.google.com/file/d/1NtSf4iae_NVHQvB1sUhOIWk6Te-FLtnC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
                     </tr>
@@ -717,8 +685,8 @@
                         <td class="act-title">De la teoría a la práctica: walkthrough en acción (guía y video). <span class="topic-tag">Proyecto</span></td>
                         <td>
                             <div class="btn-group">
-                                <a href="proyecto_parcial1.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="PR01.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="proyecto01.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="Informe_Final_Snakeoil.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
                     </tr>
@@ -728,8 +696,8 @@
                         <td class="act-title">Blindando la información: gobernanza y cumplimiento. <span class="topic-tag">Gobernanza</span></td>
                         <td>
                             <div class="btn-group">
-                                <a href="proyecto_parcial2.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
-                                <a href="PR02.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                                <a href="proyecto02.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="GuerreroHurtadoLizbeth-PR03.zip" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-zipper"></i> Archivo</a>
                             </div>
                         </td>
                     </tr>
@@ -739,7 +707,7 @@
                         <td class="act-title">Operación narcos. <span class="topic-tag">Forense</span></td>
                         <td>
                             <div class="btn-group">
-                                <a href="proyecto_parcial3.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
+                                <a href="proyecto03.html" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-code"></i> Reporte</a>
                                 <a href="GuerreroHurtadoLizbeth-PR3.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</a>
                             </div>
                         </td>
@@ -777,7 +745,7 @@
     </div><!-- Cierre de .content -->
 
     <footer>
-        <p>· CNO IV — Seguridad Informática · Universidad Politécnica de San Luis Potosí</p>
+        <p>CNO IV — Seguridad Informática · Universidad Politécnica de San Luis Potosí</p>
         <p style="margin-top: 5px; color: var(--neon-cyan);">&copy; 2026 Lizbeth Guerrero Hurtado</p>
     </footer>
 </div><!-- Cierre de .container -->
